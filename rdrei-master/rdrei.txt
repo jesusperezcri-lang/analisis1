@@ -1,0 +1,57 @@
+Run started:2025-10-31 19:44:23.786622
+
+Test results:
+>> Issue: [B701:jinja2_autoescape_false] By default, jinja2 sets autoescape to False. Consider using autoescape=True or use the select_autoescape function to mitigate XSS vulnerabilities.
+   Severity: High   Confidence: High
+   CWE: CWE-94 (https://cwe.mitre.org/data/definitions/94.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.10/plugins/b701_jinja2_autoescape_false.html
+   Location: ./rdrei/utils/__init__.py:23:20
+22	    if not jinja_env:
+23	        jinja_env = Environment(loader=PackageLoader(application.config.get("general", "application.name"),
+24	                                                     'templates'),
+25	                                extensions=['jinja2.ext.i18n'])
+26	
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak SHA1 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.10/plugins/b324_hashlib.html
+   Location: ./rdrei/utils/__init__.py:39:11
+38	    """Generates an more or less unique SHA1 hash."""
+39	    return sha1('%s|%s' % (random(), time.time())).hexdigest()
+40	
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.7.10/blacklists/blacklist_calls.html#b311-random
+   Location: ./rdrei/utils/__init__.py:39:27
+38	    """Generates an more or less unique SHA1 hash."""
+39	    return sha1('%s|%s' % (random(), time.time())).hexdigest()
+40	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1031
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 2
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 3
+Files skipped (4):
+	./rdrei/application.py (syntax error while parsing AST from file)
+	./rdrei/project_templates/base/manage.py (syntax error while parsing AST from file)
+	./rdrei/project_templates/controllers/controller.py (syntax error while parsing AST from file)
+	./rdrei/project_templates/controllers/helper.py (syntax error while parsing AST from file)
